@@ -1,0 +1,38 @@
+@font-face{font-family:Script;src:url(script.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Display;src:url(display.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#ffdfba;--width:min(58dvh,78vw);--mid:44%}
+body{margin:0;background:#08050e;color:#fff4ef;font:16px 'Courier New',monospace}
+main{isolation:isolate;position:relative;height:100vh;height:100dvh;overflow:hidden;background:
+ radial-gradient(ellipse 49% 64% at 50% 44%,#36122888,transparent 90%),
+ radial-gradient(ellipse at center,#140b1c 0%,#0c0715 50%,#05040b 96%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+button{border:1px solid #ffdecc42;border-radius:40px;background:#160e1d80;cursor:pointer;color:#ffe6d9;
+ text-transform:uppercase;font:600 .81rem 'Courier New',monospace;letter-spacing:.13em;height:38px;
+ padding:0 17px;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background-color .28s,border-color .28s,color .28s,opacity .28s,box-shadow .28s;
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:2px solid #ffe3ba;outline-offset:6px}
+.controls{position:absolute;top:max(22px,env(safe-area-inset-top));right:clamp(18px,2.1vw,38px);display:flex;gap:10px;z-index:3}
+.controls button{color:#fae4ebb8}
+.controls button[aria-pressed=true]{color:#ffdeba;border-color:#eca8799c;background:#f3957314}
+#sound[aria-pressed=true] svg{filter:drop-shadow(0 0 5px #ffb976)}
+#envelope{position:absolute;left:50%;top:var(--mid);width:var(--width);height:calc(var(--width)*.62);transform:translate(-50%,-50%);border:0;background:none;border-radius:5px}
+#intro,#ending{position:absolute;text-align:center;width:100%;pointer-events:none}
+#intro{top:calc(var(--mid) + var(--width)*.31 + clamp(26px,4.4dvh,62px));transition:opacity .35s,transform .4s;animation:arrive 1.35s ease both}
+p,h1{margin:0}
+#intro p{overflow-wrap:anywhere;color:#ffdecb;text-shadow:0 0 15px #ff9366a6;text-transform:uppercase;font-size:clamp(.78rem,1.6dvh,1rem);letter-spacing:.2em;line-height:1.45;padding:0 16px}
+#open{margin-top:clamp(13px,2dvh,24px);padding:0 29px;color:var(--paper);font-size:.875rem;letter-spacing:.15em;height:48px;pointer-events:auto;
+ background:linear-gradient(115deg,#ffd5aa15,#a2472b0a 60%,#ffc3a00f);border-color:#efb18399;box-shadow:0 0 22px #ff8e4e10,inset 0 0 19px #ff91430d}
+@keyframes arrive{0%,40%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+main:not([data-scene=letter]) #intro{animation:none;opacity:0;transform:translateY(9px)}
+main:not([data-scene=letter]) #open,main:not([data-scene=letter]) #envelope{pointer-events:none;visibility:hidden}
+#ending{top:61%;opacity:0;transition:opacity .75s,transform 1.1s;transform:translateY(14px)}
+#ending p{font:400 clamp(1.1rem,3.2dvh,2.1rem) Georgia,serif;letter-spacing:.1em;text-shadow:0 0 12px #ff8994}
+h1{font:400 min(13dvh,20vw)/1.25 Script,cursive;width:max-content;margin:auto;background:linear-gradient(105deg,#fff0da,#ff8ba4 52%,#ffe1d1);background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #fa30675e);padding:0 .23em}
+#again{position:absolute;left:50%;bottom:max(5dvh,env(safe-area-inset-bottom));transform:translateX(-50%);visibility:hidden;opacity:0;padding:0 23px;height:42px}
+[data-scene=rose] #ending,[data-scene=rose] #again{visibility:visible;opacity:1}
+[data-scene=rose] #ending{transform:none}
+@media(hover:hover){button:not(#envelope):hover,#open:hover,#envelope:hover+#intro #open{border-color:#ffd29d;color:#ffebcd;box-shadow:0 0 24px #ff835329,inset 0 0 18px #ffc6871a;background-color:#ff956c13}}
+@media(max-width:580px){:root{--width:min(57dvh,80vw);--mid:45%}.controls{top:max(17px,env(safe-area-inset-top));gap:8px}.controls button{padding:0 13px;font-size:.75rem}#intro p{letter-spacing:.14em}#intro{top:calc(var(--mid) + var(--width)*.31 + 34px)}#open{height:46px;font-size:.82rem}#ending{top:60%}}
+@media(max-height:510px){:root{--mid:40%;--width:56dvh}#intro{top:62%}#open{margin-top:9px;height:38px}.controls{top:12px}.controls button{height:32px;padding:0 10px}#again{bottom:3%;height:32px}#ending p{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

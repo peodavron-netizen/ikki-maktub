@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030202">
+<title>Ruxshona uchun — Atirgul</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23bd1838' d='M16 29C-13 10 7 -4 16 7C25 -4 45 10 16 29'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020202;color:#f2decb;font:16px 'Courier New',monospace}
+main{height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 46%,#20090c 0,#0c0406 33%,#030202 68%,#010101 93%)}
+canvas{position:absolute;pointer-events:none;width:100%;height:100%;inset:0}
+article{position:relative;width:min(100vw,75dvh);aspect-ratio:3/4;text-align:center}
+h1{font:normal clamp(16px,2.3dvh,23px) 'Courier New',monospace;letter-spacing:.125em;display:flex;align-items:center;justify-content:center;gap:1em;position:absolute;top:19%;width:100%;margin:0;transition:opacity .5s}
+h1:before,h1:after{content:"";width:10%;height:1px;background:linear-gradient(90deg,transparent,#ba9577)}
+h1:after{transform:rotate(180deg)}
+button{background:none;border:none;color:inherit;cursor:pointer;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #ffc79f;outline-offset:5px}
+#seal{position:absolute;inset:31% 11% 31%;width:78%}
+#act{position:absolute;top:77%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:15px 26px;letter-spacing:.1em;font-size:14px;border:1px solid #b57c6880;border-radius:50px;background:#280b1090;box-shadow:0 0 26px #b7243818;transition:background .3s,border-color .3s}
+#act:hover,#seal:hover+#act{background:#4e101db0;border-color:#dcaf96}
+#music{position:absolute;right:max(18px,3vw);top:max(env(safe-area-inset-top),20px);border:1px solid #edc9a639;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:3px}
+#music i{width:2px;height:6px;background:currentColor;border-radius:2px}
+#music i:nth-child(2),#music i:nth-child(4){height:13px}
+#music i:nth-child(3){height:19px}
+#music[aria-pressed=false]{opacity:.55}
+#music[aria-pressed=false]:after{content:"";position:absolute;width:26px;background:currentColor;height:2px;transform:rotate(-45deg);box-shadow:0 -2px #080102}
+#music.on i{animation:wave .65s ease-in-out infinite alternate}
+#music.on i:nth-child(2n){animation-delay:-.52s}
+@keyframes wave{to{transform:scaleY(.35)}}
+main.play h1{opacity:0}
+main.done #act{top:90%}
+#message{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:520px){h1{top:16%}#act{top:79%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="field" aria-hidden="true"></canvas>
+<article>
+  <canvas id="art" aria-hidden="true"></canvas>
+  <h1>Ruxshona uchun</h1>
+  <button id="seal" aria-label="Yurak muhrini ochish" tabindex="-1"></button>
+  <button id="act">Xatni ochish</button>
+  <div id="message" aria-live="polite" lang="uz"></div>
+</article>
+<button id="music" aria-pressed="true" aria-label="Ovozni o‘chirish"><i></i><i></i><i></i><i></i><i></i></button>
+<audio src="song.mp3" preload="auto"></audio>
+</main>
+<script src="rose.js"></script>
+</body>
+</html>
